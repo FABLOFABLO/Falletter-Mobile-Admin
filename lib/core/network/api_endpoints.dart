@@ -7,8 +7,8 @@ class ApiEndpoints {
   /// Auth
   static const signUp = "/admin/auth/signup";
   static const signIn = "/admin/auth/signin";
-  static const emailVerify = "/auth/email/verify";
-  static const emailMatch = "/auth/email/match";
+  static const emailVerify = "/admin/auth/email/verify";
+  static const emailMatch = "/admin/auth/email/match";
   static const logOut = "/admin/auth/logout";
   static const refreshToken = "/auth/refresh";
 
@@ -25,7 +25,7 @@ class ApiEndpoints {
       "/admin/notice/$noticeId";
 
   /// Community
-  static const communityPosts = "/community/posts";
+  static const communityPosts = "/admin/community/posts";
 
   static String communityPostDetail(String postId) =>
       "/community/posts/$postId";
