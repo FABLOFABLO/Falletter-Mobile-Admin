@@ -21,9 +21,9 @@ run() { # platform appId device
 }
 
 if [[ $TARGET == android || $TARGET == all ]]; then
-  run android com.example.falletter_mobile_admin "${ANDROID_DEVICE:-$(adb devices | awk 'NR==2{print $1}')}"
+  run android com.falletter_mobile_admin "${ANDROID_DEVICE:-$(adb devices | awk 'NR==2{print $1}')}"
 fi
 if [[ $TARGET == ios || $TARGET == all ]]; then
-  run ios com.example.falletterMobileAdmin "${IOS_DEVICE:-$(xcrun simctl list devices booted | grep -oE '[0-9A-F-]{36}' | head -1)}"
+  run ios com.falletter.mobile.admin "${IOS_DEVICE:-$(xcrun simctl list devices booted | grep -oE '[0-9A-F-]{36}' | head -1)}"
 fi
 exit $rc
