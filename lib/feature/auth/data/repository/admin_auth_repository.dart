@@ -136,4 +136,18 @@ class AdminAuthRepository {
       data: {"email": email, "verifyCode": verifyCode},
     );
   }
+
+  Future<void> withdraw() async {
+    try {
+      await dioClient.dio.delete(ApiEndpoints.withdraw);
+    } on DioException catch (e) {
+      if (e.type == DioExceptionType.connectionTimeout ||
+          e.type == DioExceptionType.receiveTimeout ||
+          e.type == DioExceptionType.sendTimeout ||
+          e.type == DioExceptionType.connectionError) {
+        throw Exception('네트워크 오류로 탈퇴 실패');
+      }
+      throw Exception('탈퇴 실패: ${e.response?.statusCode}');
+    }
+  }
 }

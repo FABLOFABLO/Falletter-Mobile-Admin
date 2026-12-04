@@ -14,6 +14,7 @@ class DefaultModal extends ConsumerStatefulWidget {
   final void Function(int selectedDays, String reason)? onConfirmBan;
   final VoidCallback? onConfirmLogout;
   final VoidCallback? onConfirmDelete;
+  final VoidCallback? onConfirmWithdraw;
 
   const DefaultModal({
     super.key,
@@ -21,6 +22,7 @@ class DefaultModal extends ConsumerStatefulWidget {
     this.onConfirmBan,
     this.onConfirmLogout,
     this.onConfirmDelete,
+    this.onConfirmWithdraw,
   });
 
   @override
@@ -72,10 +74,14 @@ class _DefaultModalState extends ConsumerState<DefaultModal> {
     }
 
     _close();
-    if (widget.model.dialogType == DialogType.delete) {
-      widget.onConfirmDelete?.call();
-    } else {
-      widget.onConfirmLogout?.call();
+    switch (widget.model.dialogType) {
+      case DialogType.delete:
+        widget.onConfirmDelete?.call();
+      case DialogType.withdraw:
+        widget.onConfirmWithdraw?.call();
+      case DialogType.logout:
+      case DialogType.ban:
+        widget.onConfirmLogout?.call();
     }
   }
 
@@ -132,6 +138,7 @@ class _DefaultModalState extends ConsumerState<DefaultModal> {
               const SizedBox(height: 8),
               Text(
                 widget.model.logoutMessage,
+                textAlign: TextAlign.center,
                 style: FalletterTextStyle.button.copyWith(
                   color: FalletterColor.gray800,
                 ),

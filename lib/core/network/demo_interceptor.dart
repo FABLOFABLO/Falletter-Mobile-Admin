@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:falletter_mobile_admin/core/network/api_endpoints.dart';
 import 'package:flutter/foundation.dart';
 
 /// 스토어 스크린샷용 예시 데이터.
@@ -8,6 +9,12 @@ const bool isDemoMode = kDebugMode && bool.fromEnvironment('DEMO');
 class DemoInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+    // 데모 중 실제 계정이 탈퇴되지 않도록 탈퇴 요청은 서버로 보내지 않는다.
+    if (options.path == ApiEndpoints.withdraw) {
+      handler.resolve(Response(requestOptions: options, statusCode: 200));
+      return;
+    }
+
     // 로그인/토큰 갱신 등 인증 요청만 실제 서버로 보낸다.
     if (options.path.contains('/auth/')) {
       handler.next(options);

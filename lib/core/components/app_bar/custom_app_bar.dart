@@ -6,10 +6,13 @@ import 'package:falletter_mobile_admin/core/constants/color.dart';
 import 'package:falletter_mobile_admin/core/constants/textstyle.dart';
 import 'package:falletter_mobile_admin/core/router/router_path.dart';
 import 'package:falletter_mobile_admin/feature/auth/presentation/provider/admin_logout_provider.dart';
+import 'package:falletter_mobile_admin/feature/auth/presentation/provider/admin_withdraw_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
+
+enum _AccountAction { logout, withdraw }
 
 class CustomAppBar extends ConsumerWidget {
   final String? leftAsset;
@@ -19,6 +22,7 @@ class CustomAppBar extends ConsumerWidget {
   final bool showBack;
   final bool showLogout;
   final bool showReport;
+  final bool showWithdraw;
 
   final double height;
   final EdgeInsetsGeometry padding;
@@ -33,45 +37,66 @@ class CustomAppBar extends ConsumerWidget {
     this.showBack = true,
     this.showLogout = false,
     this.showReport = false,
+    this.showWithdraw = false,
     this.height = 40,
     this.padding = const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
     this.onBack,
   });
 
-  void _handleLogout(BuildContext context, WidgetRef ref) {
+  void _showAccountModal(
+    BuildContext context,
+    WidgetRef ref,
+    _AccountAction action,
+  ) {
+    void run() => unawaited(_runAccountAction(context, ref, action));
+
     showDialog(
       context: context,
-      builder: (_) => DefaultModal(
-        model: DefaultModalUiModel.logout(),
-        onConfirmLogout: () {
-          unawaited(() async {
-            try {
-              await ref.read(adminLogoutProvider.notifier).logout();
-              if (!context.mounted) return;
-
-              await Future<void>.delayed(Duration.zero);
-
-              context.go(RouterPath.splash);
-            } catch (e) {
-              if (!context.mounted) return;
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    '로그아웃에 실패했어요.',
-                    style: FalletterTextStyle.body2.copyWith(
-                      color: FalletterColor.white,
-                    ),
-                  ),
-                  behavior: SnackBarBehavior.floating,
-                  backgroundColor: FalletterColor.black,
-                  elevation: 0,
-                ),
-              );
-            }
-          }());
-        },
-      ),
+      builder: (_) => action == _AccountAction.withdraw
+          ? DefaultModal(
+              model: DefaultModalUiModel.withdraw(),
+              onConfirmWithdraw: run,
+            )
+          : DefaultModal(
+              model: DefaultModalUiModel.logout(),
+              onConfirmLogout: run,
+            ),
     );
+  }
+
+  Future<void> _runAccountAction(
+    BuildContext context,
+    WidgetRef ref,
+    _AccountAction action,
+  ) async {
+    final isWithdraw = action == _AccountAction.withdraw;
+
+    try {
+      if (isWithdraw) {
+        await ref.read(adminWithdrawProvider.notifier).withdraw();
+      } else {
+        await ref.read(adminLogoutProvider.notifier).logout();
+      }
+      if (!context.mounted) return;
+      context.go(RouterPath.splash);
+    } catch (e, st) {
+      debugPrint('$action 실패: $e\n$st');
+      if (!context.mounted) return;
+      final label = isWithdraw ? '회원탈퇴' : '로그아웃';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            '$label 중 오류가 발생했어요. 잠시 후 다시 시도해주세요.',
+            style: FalletterTextStyle.body2.copyWith(
+              color: FalletterColor.white,
+            ),
+          ),
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: FalletterColor.black,
+          elevation: 0,
+        ),
+      );
+    }
   }
 
   Widget _icon({
@@ -139,18 +164,36 @@ class CustomAppBar extends ConsumerWidget {
                           weight: 600,
                         ),
                       ),
-                    showLogout
-                        ? _icon(
-                            label: '로그아웃 버튼',
-                            onTap: () => _handleLogout(context, ref),
-                            child: Icon(
-                              Symbols.logout,
-                              size: 22,
-                              color: FalletterColor.red,
-                              weight: 600,
-                            ),
-                          )
-                        : const SizedBox(width: 40, height: 40),
+                    if (showLogout)
+                      _icon(
+                        label: '로그아웃 버튼',
+                        onTap: () => _showAccountModal(
+                          context,
+                          ref,
+                          _AccountAction.logout,
+                        ),
+                        child: Icon(
+                          Symbols.logout,
+                          size: 22,
+                          color: FalletterColor.red,
+                          weight: 600,
+                        ),
+                      ),
+                    if (showWithdraw)
+                      _icon(
+                        label: '회원탈퇴 버튼',
+                        onTap: () => _showAccountModal(
+                          context,
+                          ref,
+                          _AccountAction.withdraw,
+                        ),
+                        child: Icon(
+                          Symbols.person_remove_rounded,
+                          size: 22,
+                          color: FalletterColor.red,
+                          weight: 600,
+                        ),
+                      ),
                   ],
                 ),
               ),

@@ -68,6 +68,7 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                 showBack: false,
                 showLogout: true,
                 showReport: true,
+                showWithdraw: true,
               ),
             ),
             body: navigationShell,

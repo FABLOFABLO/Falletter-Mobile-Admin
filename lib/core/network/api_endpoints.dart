@@ -11,6 +11,7 @@ class ApiEndpoints {
   static const emailMatch = "/admin/auth/email/match";
   static const logOut = "/admin/auth/logout";
   static const refreshToken = "/auth/refresh";
+  static const withdraw = "/admin/auth/withdraw";
 
   /// Letter
   static const letterUnpassed = "/admin/letter/unpassed";

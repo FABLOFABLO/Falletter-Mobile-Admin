@@ -1,4 +1,4 @@
-enum DialogType { ban, logout, delete }
+enum DialogType { ban, logout, delete, withdraw }
 
 class DefaultModalUiModel {
   final DialogType dialogType;
@@ -36,6 +36,23 @@ class DefaultModalUiModel {
       logoutMessage: '로그아웃 하시겠습니까?',
       duration: duration,
       banHintMessage: banHintMessage,
+    );
+  }
+
+  factory DefaultModalUiModel.withdraw({
+    String title = '회원탈퇴',
+    String message = '탈퇴하면 계정을 되돌릴 수 없어요.\n정말 탈퇴하시겠습니까?',
+    String cancelText = '취소',
+    String confirmText = '탈퇴',
+  }) {
+    return DefaultModalUiModel._(
+      dialogType: DialogType.withdraw,
+      cancelText: cancelText,
+      confirmText: confirmText,
+      logoutTitle: title,
+      logoutMessage: message,
+      duration: const [3, 7, 30, 70],
+      banHintMessage: '정지 사유 입력',
     );
   }
 
