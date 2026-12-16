@@ -59,15 +59,7 @@ class _FalletterNoticeViewState extends ConsumerState<FalletterNoticeView> {
           displacement: 28,
           edgeOffset: 8,
           onRefresh: _refreshNotices,
-          child: state.isLoading
-              ? ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: const [
-                    SizedBox(height: 260),
-                    Center(child: CircularProgressIndicator()),
-                  ],
-                )
-              : (state.notices.isEmpty)
+          child: state.isLoading && state.notices.isEmpty
               ? ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   children: [
