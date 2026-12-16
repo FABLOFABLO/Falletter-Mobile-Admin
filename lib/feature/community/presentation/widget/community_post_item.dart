@@ -40,7 +40,16 @@ class CommunityPostItem extends StatelessWidget {
       onTap: onTap,
       title: Row(
         children: [
-          Text(title, style: FalletterTextStyle.title3.copyWith(fontSize: 16)),
+          Flexible(
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: FalletterTextStyle.title3.copyWith(
+                fontSize: 16,
+              ),
+            ),
+          ),
           const SizedBox(width: 8),
           if (badge)
             const BadgeChip(
