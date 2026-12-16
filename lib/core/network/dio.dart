@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:falletter_mobile_admin/core/network/api_endpoints.dart';
 import 'package:falletter_mobile_admin/core/network/auth_api.dart';
 import 'package:falletter_mobile_admin/core/network/auth_interceptor.dart';
-import 'package:falletter_mobile_admin/core/network/demo_interceptor.dart';
 import 'package:falletter_mobile_admin/feature/splash/presentation/provider/auth_status_provider.dart';
 
 class DioClient {
@@ -28,10 +27,6 @@ class DioClient {
         },
       ),
     );
-
-    if (isDemoMode) {
-      dio.interceptors.add(DemoInterceptor());
-    }
 
     final storage = ref.read(tokenStorageProvider);
     final authApi = AuthApi(dio);
