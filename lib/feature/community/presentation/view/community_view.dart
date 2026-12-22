@@ -130,7 +130,7 @@ class _FalletterCommunityViewState
           physics: const AlwaysScrollableScrollPhysics(),
           children: const [
             SizedBox(height: 260),
-            Center(child: CircularProgressIndicator()),
+            Center(child: CircularProgressIndicator(color: FalletterColor.white,)),
           ],
         ),
         error: (e, _) => ListView(

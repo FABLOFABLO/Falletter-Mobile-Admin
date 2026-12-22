@@ -21,7 +21,7 @@ class FalletterLetterView extends ConsumerWidget {
     }
 
     return asyncLetters.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
+      loading: () => Center(child: CircularProgressIndicator(color: FalletterColor.white,)),
       error: (e, _) => Center(
         child: Text('레터 목록을 불러오지 못했습니다.', style: FalletterTextStyle.body2),
       ),

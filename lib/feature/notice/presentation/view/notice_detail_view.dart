@@ -104,7 +104,7 @@ class _NoticeDetailViewState extends ConsumerState<NoticeDetailView> {
               child: Column(
                 children: const [
                   CustomAppBar(showBack: true),
-                  Expanded(child: Center(child: CircularProgressIndicator())),
+                  Expanded(child: Center(child: CircularProgressIndicator(color: FalletterColor.white))),
                 ],
               ),
             ),

@@ -75,7 +75,7 @@ class _ReportListViewState extends ConsumerState<ReportListView>
               Expanded(
                 child: reportsAsync.when(
                   loading: () =>
-                      const Center(child: CircularProgressIndicator()),
+                      Center(child: CircularProgressIndicator(color: FalletterColor.white,)),
                   error: (e, _) => Center(
                     child: TextButton(
                       onPressed: () =>
@@ -88,6 +88,11 @@ class _ReportListViewState extends ConsumerState<ReportListView>
                         .where((r) => category.matches(r.type))
                         .toList();
                     return RefreshIndicator(
+                      color: FalletterColor.black,
+                      backgroundColor: FalletterColor.middleWhite,
+                      strokeWidth: 2.5,
+                      displacement: 28,
+                      edgeOffset: 8,
                       onRefresh: () =>
                           ref.refresh(reportListProvider(status).future),
                       child: filtered.isEmpty

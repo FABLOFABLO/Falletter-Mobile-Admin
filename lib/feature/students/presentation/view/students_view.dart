@@ -297,7 +297,7 @@ class _FalletterStudentsViewState extends ConsumerState<FalletterStudentsView> {
                     loading: () => ListView(
                       children: const [
                         SizedBox(height: 260),
-                        Center(child: CircularProgressIndicator()),
+                        Center(child: CircularProgressIndicator(color: FalletterColor.white,)),
                       ],
                     ),
                     error: (e, _) => ListView(

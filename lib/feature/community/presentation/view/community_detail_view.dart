@@ -135,7 +135,7 @@ class CommunityDetailView extends ConsumerWidget {
 
     return state.when(
       loading: () =>
-          const Scaffold(body: Center(child: CircularProgressIndicator())),
+           Scaffold(body: Center(child: CircularProgressIndicator(color: FalletterColor.white,))),
       error: (e, _) => Scaffold(
         backgroundColor: FalletterColor.background,
         body: SafeArea(
