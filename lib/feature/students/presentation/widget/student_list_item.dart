@@ -70,9 +70,13 @@ class _StudentListItemState extends State<StudentListItem> {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
-                          Text(
-                            widget.numberName,
-                            style: FalletterTextStyle.title3,
+                          Flexible(
+                            child: Text(
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              widget.numberName,
+                              style: FalletterTextStyle.title3,
+                            ),
                           ),
                           const SizedBox(width: width),
                           badgeChip,
