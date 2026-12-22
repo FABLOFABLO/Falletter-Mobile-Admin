@@ -20,6 +20,9 @@ class FalletterNoticeView extends ConsumerStatefulWidget {
 class _FalletterNoticeViewState extends ConsumerState<FalletterNoticeView> {
   Timer? _refreshTimer;
 
+  // 당겨서 새로고침 중에는 RefreshIndicator만 보이도록 로딩 스피너를 숨긴다.
+  bool _isPullRefreshing = false;
+
   @override
   void initState() {
     super.initState();
@@ -45,6 +48,27 @@ class _FalletterNoticeViewState extends ConsumerState<FalletterNoticeView> {
     } catch (_) {}
   }
 
+  Future<void> _onPullRefresh() async {
+    _isPullRefreshing = true;
+    try {
+      await _refreshNotices();
+    } finally {
+      _isPullRefreshing = false;
+    }
+  }
+
+  Widget _buildEmptyContent(NoticeState state) {
+    if (state.isLoading) {
+      return _isPullRefreshing
+          ? const SizedBox.shrink()
+          : const CircularProgressIndicator(color: FalletterColor.white);
+    }
+    return Text(
+      state.errorMessage != null ? '공지사항을 불러오지 못했습니다.' : '공지사항이 없습니다.',
+      style: FalletterTextStyle.body2,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(noticeProvider);
@@ -58,20 +82,13 @@ class _FalletterNoticeViewState extends ConsumerState<FalletterNoticeView> {
           strokeWidth: 2.5,
           displacement: 28,
           edgeOffset: 8,
-          onRefresh: _refreshNotices,
-          child: state.isLoading && state.notices.isEmpty
+          onRefresh: _onPullRefresh,
+          child: state.notices.isEmpty
               ? ListView(
                   physics: const AlwaysScrollableScrollPhysics(),
                   children: [
                     const SizedBox(height: 260),
-                    Center(
-                      child: Text(
-                        state.errorMessage != null
-                            ? '공지사항을 불러오지 못했습니다.'
-                            : '공지사항이 없습니다.',
-                        style: FalletterTextStyle.body2,
-                      ),
-                    ),
+                    Center(child: _buildEmptyContent(state)),
                   ],
                 )
               : ListView.builder(
