@@ -21,7 +21,13 @@ class LetterLogItem extends ConsumerWidget {
     required this.fromTo,
   });
 
+  // 여러 레터를 연달아 눌러도 모달이 하나만 열리도록 모든 항목이 공유한다.
+  static bool _isOpening = false;
+
   Future<void> _openModal(BuildContext context, WidgetRef ref) async {
+    if (_isOpening) return;
+    _isOpening = true;
+
     try {
       final detail = await ref.read(
         unpassedLetterDetailProvider(letterId).future,
@@ -53,6 +59,8 @@ class LetterLogItem extends ConsumerWidget {
     } catch (e) {
       if (!context.mounted) return;
       showErrorSnackBar(context, e);
+    } finally {
+      _isOpening = false;
     }
   }
 
