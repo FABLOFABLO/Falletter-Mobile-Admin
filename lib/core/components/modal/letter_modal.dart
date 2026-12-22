@@ -12,7 +12,10 @@ class LetterModal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final closeButtonSize = MediaQuery.of(context).size.width * 0.13;
+    // 데스크탑처럼 넓은 화면에서 버튼이 지나치게 커지지 않도록 크기를 제한한다.
+    final closeButtonSize = (MediaQuery.of(context).size.width * 0.1)
+        .clamp(36.0, 48.0)
+        .toDouble();
     const divider = Divider(color: FalletterColor.gray100, height: 1);
     const gap = SizedBox(height: 12);
 
