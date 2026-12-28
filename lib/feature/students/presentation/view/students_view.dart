@@ -202,6 +202,7 @@ class _FalletterStudentsViewState extends ConsumerState<FalletterStudentsView> {
   @override
   Widget build(BuildContext context) {
     final asyncStudents = ref.watch(studentsListProvider);
+    final totalStudents = asyncStudents.valueOrNull?.totalElements;
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -236,6 +237,13 @@ class _FalletterStudentsViewState extends ConsumerState<FalletterStudentsView> {
                     const SizedBox(height: 10),
                     Row(
                       children: [
+                        if (totalStudents != null) ...[
+                          Text(
+                            '가입 학생 $totalStudents명',
+                            style: FalletterTextStyle.body4,
+                          ),
+                          const SizedBox(width: 12),
+                        ],
                         Expanded(
                           child: Wrap(
                             spacing: 8,
@@ -311,7 +319,8 @@ class _FalletterStudentsViewState extends ConsumerState<FalletterStudentsView> {
                         ),
                       ],
                     ),
-                    data: (students) {
+                    data: (page) {
+                      final students = page.content;
                       if (students.isEmpty) {
                         return ListView(
                           children: [

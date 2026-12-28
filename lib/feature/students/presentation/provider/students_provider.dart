@@ -8,16 +8,37 @@ final adminUserApiProvider = Provider<AdminUserApi>((ref) {
   return AdminUserApi(dioClient.dio);
 });
 
-final studentsListProvider = FutureProvider<List<StudentSummary>>((ref) async {
+const int _kPageSize = 50;
+
+final studentsListProvider = FutureProvider<PageResponse<StudentSummary>>((
+  ref,
+) async {
   final api = ref.read(adminUserApiProvider);
 
-  final json = await api.fetchStudentsRaw(page: 0, size: 50);
+  Future<PageResponse<StudentSummary>> fetchPage(int page) async {
+    final json = await api.fetchStudentsRaw(page: page, size: _kPageSize);
+    return PageResponse.fromJson(json, StudentSummary.fromJson);
+  }
 
-  final content = (json['content'] as List?) ?? const [];
-  return content
-      .whereType<Map>()
-      .map((e) => StudentSummary.fromJson(e.cast<String, dynamic>()))
-      .toList();
+  // 검색·학년 필터가 받아온 목록 안에서 동작하므로 모든 페이지를 불러온다.
+  final first = await fetchPage(0);
+  final rest = await Future.wait([
+    for (var page = 1; page < first.totalPages; page++) fetchPage(page),
+  ]);
+
+  // 불러오는 사이 목록이 바뀌면 페이지 간에 겹칠 수 있어 id로 중복을 제거한다.
+  final studentsById = <int, StudentSummary>{
+    for (final page in [first, ...rest])
+      for (final student in page.content) student.id: student,
+  };
+
+  return PageResponse(
+    totalElements: first.totalElements,
+    totalPages: first.totalPages,
+    size: first.size,
+    number: first.number,
+    content: studentsById.values.toList(),
+  );
 });
 
 final studentDetailProvider =
@@ -31,8 +52,8 @@ final userIdNameMapProvider = Provider<Map<int, String>>((ref) {
   final usersAsync = ref.watch(studentsListProvider);
 
   return usersAsync.maybeWhen(
-    data: (students) => {
-      for (final s in students) s.id: '${s.schoolNumber} ${s.name}',
+    data: (page) => {
+      for (final s in page.content) s.id: '${s.schoolNumber} ${s.name}',
     },
     orElse: () => const {},
   );
