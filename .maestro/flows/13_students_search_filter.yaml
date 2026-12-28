@@ -8,17 +8,17 @@ tags: [students, logged-in]
     timeout: 10000
 - assertNotVisible: "학생 목록을 불러오지 못했습니다."
 
-# 학년 필터: 2학년 선택 → 칩 표시
+# 학년 필터: 2학년 선택 → 칩에 인원수 표시
 - tapOn: "학년 필터"
 - assertVisible: "1학년"
 - assertVisible: "3학년"
 - tapOn: "2학년"
-- assertVisible: "2학년"
+- assertVisible: "[\\s\\S]*2학년 [0-9]+명[\\s\\S]*"
 - takeScreenshot: 13_grade_filter
 # 같은 학년 재선택 → 해제
 - tapOn: "학년 필터"
 - tapOn: "2학년"
-- assertNotVisible: "2학년"
+- assertNotVisible: "[\\s\\S]*2학년 [0-9]+명[\\s\\S]*"
 
 # 존재하지 않는 이름 검색 → 결과 없음
 - tapOn: "학생 검색"

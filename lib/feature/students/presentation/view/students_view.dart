@@ -73,6 +73,18 @@ class _FalletterStudentsViewState extends ConsumerState<FalletterStudentsView> {
     return g ?? 0;
   }
 
+  Map<int, int> _countByGrade(List<StudentSummary> students) {
+    final counts = <int, int>{};
+    for (final s in students) {
+      counts.update(
+        _gradeFromSchoolNumber(s.schoolNumber),
+        (count) => count + 1,
+        ifAbsent: () => 1,
+      );
+    }
+    return counts;
+  }
+
   String _genderLabel(String gender) => gender == 'FEMALE' ? '여학생' : '남학생';
 
   bool _isFemale(String gender) => gender == 'FEMALE';
@@ -202,7 +214,11 @@ class _FalletterStudentsViewState extends ConsumerState<FalletterStudentsView> {
   @override
   Widget build(BuildContext context) {
     final asyncStudents = ref.watch(studentsListProvider);
-    final totalStudents = asyncStudents.valueOrNull?.totalElements;
+    final studentsPage = asyncStudents.valueOrNull;
+    final gradeCounts = _countByGrade(studentsPage?.content ?? const []);
+    final studentCount = _selectedGrades.isEmpty
+        ? studentsPage?.totalElements
+        : _selectedGrades.fold<int>(0, (sum, g) => sum + (gradeCounts[g] ?? 0));
 
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
@@ -237,9 +253,9 @@ class _FalletterStudentsViewState extends ConsumerState<FalletterStudentsView> {
                     const SizedBox(height: 10),
                     Row(
                       children: [
-                        if (totalStudents != null) ...[
+                        if (studentsPage != null) ...[
                           Text(
-                            '가입 학생 $totalStudents명',
+                            '가입 학생 $studentCount명',
                             style: FalletterTextStyle.body4,
                           ),
                           const SizedBox(width: 12),
@@ -251,7 +267,9 @@ class _FalletterStudentsViewState extends ConsumerState<FalletterStudentsView> {
                             children: (_selectedGrades.toList()..sort())
                                 .map(
                                   (g) => _GradeChip(
-                                    text: '$g학년',
+                                    text: studentsPage == null
+                                        ? '$g학년'
+                                        : '$g학년 ${gradeCounts[g] ?? 0}명',
                                     onRemove: () => setState(
                                       () => _selectedGrades.remove(g),
                                     ),
