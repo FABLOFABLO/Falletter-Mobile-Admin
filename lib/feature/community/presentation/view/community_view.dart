@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:falletter_mobile_admin/core/components/modal/confirm_warning_modal.dart';
 import 'package:falletter_mobile_admin/core/components/modal/default_modal.dart';
 import 'package:falletter_mobile_admin/core/components/modal/ui_model/default_modal_ui_model.dart';
 import 'package:falletter_mobile_admin/core/components/snackbar/error_snackbar.dart';
@@ -92,6 +93,7 @@ class _FalletterCommunityViewState
     try {
       switch (action) {
         case PostMenuAction.warn:
+          if (!await confirmWarning(context)) return;
           await ref.read(sanctionActionProvider.notifier).warn(userId);
           ref
               .read(communityMarksProvider.notifier)

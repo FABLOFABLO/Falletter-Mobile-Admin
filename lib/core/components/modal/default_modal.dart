@@ -15,6 +15,7 @@ class DefaultModal extends ConsumerStatefulWidget {
   final VoidCallback? onConfirmLogout;
   final VoidCallback? onConfirmDelete;
   final VoidCallback? onConfirmWithdraw;
+  final VoidCallback? onConfirmWarn;
 
   const DefaultModal({
     super.key,
@@ -23,6 +24,7 @@ class DefaultModal extends ConsumerStatefulWidget {
     this.onConfirmLogout,
     this.onConfirmDelete,
     this.onConfirmWithdraw,
+    this.onConfirmWarn,
   });
 
   @override
@@ -79,6 +81,8 @@ class _DefaultModalState extends ConsumerState<DefaultModal> {
         widget.onConfirmDelete?.call();
       case DialogType.withdraw:
         widget.onConfirmWithdraw?.call();
+      case DialogType.warn:
+        widget.onConfirmWarn?.call();
       case DialogType.logout:
       case DialogType.ban:
         widget.onConfirmLogout?.call();

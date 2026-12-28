@@ -1,4 +1,4 @@
-enum DialogType { ban, logout, delete, withdraw }
+enum DialogType { ban, logout, delete, withdraw, warn }
 
 class DefaultModalUiModel {
   final DialogType dialogType;
@@ -47,6 +47,23 @@ class DefaultModalUiModel {
   }) {
     return DefaultModalUiModel._(
       dialogType: DialogType.withdraw,
+      cancelText: cancelText,
+      confirmText: confirmText,
+      logoutTitle: title,
+      logoutMessage: message,
+      duration: const [3, 7, 30, 70],
+      banHintMessage: '정지 사유 입력',
+    );
+  }
+
+  factory DefaultModalUiModel.warn({
+    String title = '경고',
+    String message = '이 학생에게 경고를 주시겠습니까?',
+    String cancelText = '취소',
+    String confirmText = '확인',
+  }) {
+    return DefaultModalUiModel._(
+      dialogType: DialogType.warn,
       cancelText: cancelText,
       confirmText: confirmText,
       logoutTitle: title,

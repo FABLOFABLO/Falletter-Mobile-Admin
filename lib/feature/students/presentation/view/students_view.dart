@@ -3,6 +3,7 @@ import 'package:falletter_mobile_admin/core/components/snackbar/error_snackbar.d
 import 'package:falletter_mobile_admin/core/error/app_exception.dart';
 
 import 'package:falletter_mobile_admin/core/components/button/more_action_button.dart';
+import 'package:falletter_mobile_admin/core/components/modal/confirm_warning_modal.dart';
 import 'package:falletter_mobile_admin/core/components/modal/default_modal.dart';
 import 'package:falletter_mobile_admin/core/components/modal/ui_model/default_modal_ui_model.dart';
 import 'package:falletter_mobile_admin/core/components/text_form_field/text_form_field.dart';
@@ -200,6 +201,7 @@ class _FalletterStudentsViewState extends ConsumerState<FalletterStudentsView> {
     }
 
     if (action == StudentMenuAction.warn) {
+      if (!await confirmWarning(context)) return;
       try {
         await ref.read(studentsActionProvider.notifier).warn(userId);
       } on AppException catch (e) {

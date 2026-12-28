@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:falletter_mobile_admin/core/components/app_bar/custom_app_bar.dart';
 import 'package:falletter_mobile_admin/core/components/button/more_action_button.dart';
 import 'package:falletter_mobile_admin/core/components/card/detail_card.dart';
+import 'package:falletter_mobile_admin/core/components/modal/confirm_warning_modal.dart';
 import 'package:falletter_mobile_admin/core/components/modal/default_modal.dart';
 import 'package:falletter_mobile_admin/core/components/modal/ui_model/default_modal_ui_model.dart';
 import 'package:falletter_mobile_admin/core/components/snackbar/error_snackbar.dart';
@@ -60,6 +61,7 @@ class CommunityDetailView extends ConsumerWidget {
     try {
       switch (action) {
         case PostMenuAction.warn:
+          if (!await confirmWarning(context)) return;
           await ref
               .read(sanctionActionProvider.notifier)
               .warn(post.authorUserId);
@@ -98,6 +100,7 @@ class CommunityDetailView extends ConsumerWidget {
     try {
       switch (action) {
         case CommentMenuAction.warn:
+          if (!await confirmWarning(context)) return;
           await ref
               .read(sanctionActionProvider.notifier)
               .warn(comment.authorUserId);
