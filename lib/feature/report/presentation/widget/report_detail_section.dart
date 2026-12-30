@@ -16,7 +16,7 @@ class ReportSection extends StatelessWidget {
         Text(
           label,
           style: FalletterTextStyle.body2.copyWith(
-            fontSize: 16,
+            fontSize: 18,
             height: 20 / 16,
           ),
         ),

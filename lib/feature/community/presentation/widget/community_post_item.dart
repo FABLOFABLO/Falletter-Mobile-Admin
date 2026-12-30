@@ -46,7 +46,7 @@ class CommunityPostItem extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: FalletterTextStyle.title3.copyWith(
-                fontSize: 16,
+                fontSize: 18,
               ),
             ),
           ),
