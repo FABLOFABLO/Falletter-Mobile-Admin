@@ -10,13 +10,16 @@ class QuestionCard extends StatelessWidget {
 
   const QuestionCard({super.key, required this.question, required this.onTap});
 
+  static final _metaStyle = FalletterTextStyle.body3.copyWith(
+    height: 20 / 12,
+    color: FalletterColor.gray200,
+  );
+  static final _contentStyle = FalletterTextStyle.subTitle2.copyWith(
+    height: 20 / 16,
+  );
+
   @override
   Widget build(BuildContext context) {
-    final metaStyle = FalletterTextStyle.body3.copyWith(
-      height: 20 / 12,
-      color: FalletterColor.gray200,
-    );
-
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
@@ -36,20 +39,20 @@ class QuestionCard extends StatelessWidget {
                 Flexible(
                   child: Text(
                     question.author,
-                    style: metaStyle,
+                    style: _metaStyle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 Text(
                   DateFormatter.relative(question.createdAt),
-                  style: metaStyle,
+                  style: _metaStyle,
                 ),
               ],
             ),
             Text(
               question.content,
-              style: FalletterTextStyle.subTitle2.copyWith(height: 20 / 16),
+              style: _contentStyle,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
