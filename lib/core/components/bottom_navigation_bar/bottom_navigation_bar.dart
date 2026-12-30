@@ -18,9 +18,10 @@ class CustomBottomNavigationBar extends StatelessWidget {
     Symbols.forum,
     Symbols.group,
     Symbols.campaign,
+    Symbols.fact_check,
   ];
 
-  static const _labels = ["레터", "커뮤니티", "학생 목록", "공지"];
+  static const _labels = ["레터", "커뮤니티", "학생 목록", "공지", "승인"];
 
   @override
   Widget build(BuildContext context) {

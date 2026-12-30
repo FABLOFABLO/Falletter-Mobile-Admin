@@ -1,11 +1,11 @@
 import 'package:falletter_mobile_admin/core/components/app_bar/custom_app_bar.dart';
+import 'package:falletter_mobile_admin/core/components/tab_bar/custom_tab_bar.dart';
 import 'package:falletter_mobile_admin/core/constants/color.dart';
 import 'package:falletter_mobile_admin/core/constants/textstyle.dart';
 import 'package:falletter_mobile_admin/core/router/router_path.dart';
 import 'package:falletter_mobile_admin/feature/report/domain/model/report_detail.dart';
 import 'package:falletter_mobile_admin/feature/report/presentation/provider/report_detail_provider.dart';
 import 'package:falletter_mobile_admin/feature/report/presentation/widget/category_button.dart';
-import 'package:falletter_mobile_admin/feature/report/presentation/widget/custom_tab_bar.dart';
 import 'package:falletter_mobile_admin/feature/report/presentation/widget/report_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -64,7 +64,10 @@ class _ReportListViewState extends ConsumerState<ReportListView>
                 padding: EdgeInsets.zero,
               ),
               const SizedBox(height: 19),
-              CustomTabBar(controller: _tabController),
+              CustomTabBar(
+                controller: _tabController,
+                labels: const ['대기중', '반려', '처리완료'],
+              ),
               const SizedBox(height: 20),
               CategoryButton(
                 labels: ReportCategory.values.map((e) => e.label).toList(),

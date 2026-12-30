@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+tags: [question, logged-in]
+---
+- runFlow: ../subflows/ensure_logged_in.yaml
+- tapOn: "승인"
+- extendedWaitUntil:
+    visible: "질문 승인"
+    timeout: 10000
+- assertVisible: "대기중"
+- assertNotVisible: "불러오지 못했습니다. 다시 시도"
+
+# 질문이 있으면 상세와 반려 모달 확인 (읽기 전용 정책상 승인/확인은 누르지 않음)
+- runFlow:
+    when:
+      visible: ".*(분|시간|일|달|년) 전.*"
+    commands:
+      - tapOn:
+          text: ".*(분|시간|일|달|년) 전.*"
+          index: 0
+      - assertVisible: "질문 승인 상세"
+      - assertVisible: "제안 질문"
+      - tapOn: "반려"
+      - assertVisible: "반려 사유"
+      - assertVisible:
+          text: "확인"
+          enabled: false
+      - takeScreenshot: 17_question_reject_modal
+      - tapOn: "취소"
+      - assertVisible: "질문 승인 상세"
+      - tapOn: "뒤로가기"
+- assertVisible: "질문 승인"

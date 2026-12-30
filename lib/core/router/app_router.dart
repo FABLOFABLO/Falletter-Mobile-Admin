@@ -11,6 +11,9 @@ import 'package:falletter_mobile_admin/feature/letter/presentation/view/letter_v
 import 'package:falletter_mobile_admin/feature/notice/presentation/view/notice_detail_view.dart';
 import 'package:falletter_mobile_admin/feature/notice/presentation/view/notice_view.dart';
 import 'package:falletter_mobile_admin/feature/notice/presentation/view/notice_write_view.dart';
+import 'package:falletter_mobile_admin/feature/question/domain/model/question.dart';
+import 'package:falletter_mobile_admin/feature/question/presentation/view/question_detail_view.dart';
+import 'package:falletter_mobile_admin/feature/question/presentation/view/question_list_view.dart';
 import 'package:falletter_mobile_admin/feature/report/domain/model/report_detail.dart';
 import 'package:falletter_mobile_admin/feature/report/presentation/view/report_detail_view.dart';
 import 'package:falletter_mobile_admin/feature/report/presentation/view/report_list_view.dart';
@@ -22,6 +25,9 @@ import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final _rootNavigatorKey = GlobalKey<NavigatorState>();
+
+/// 하단 탭에서 '승인'의 위치. 아래 branches 순서와 같아야 한다.
+const _questionTabIndex = 4;
 
 final goRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -62,9 +68,12 @@ final goRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state, navigationShell) {
           return Scaffold(
             backgroundColor: FalletterColor.background,
-            appBar: const PreferredSize(
-              preferredSize: Size.fromHeight(70),
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(70),
               child: CustomAppBar(
+                title: navigationShell.currentIndex == _questionTabIndex
+                    ? '질문 승인'
+                    : null,
                 showBack: false,
                 showLogout: true,
                 showReport: true,
@@ -137,6 +146,24 @@ final goRouterProvider = Provider<GoRouter>((ref) {
                     builder: (context, state) {
                       final noticeId = state.extra as int;
                       return NoticeDetailView(noticeId: noticeId);
+                    },
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: RouterPath.question,
+                builder: (_, __) => const QuestionListView(),
+                routes: [
+                  GoRoute(
+                    path: 'detail',
+                    parentNavigatorKey: _rootNavigatorKey,
+                    builder: (context, state) {
+                      final question = state.extra as Question;
+                      return QuestionDetailView(question: question);
                     },
                   ),
                 ],

@@ -4,8 +4,13 @@ import 'package:flutter/material.dart';
 
 class CustomTabBar extends StatelessWidget {
   final TabController controller;
+  final List<String> labels;
 
-  const CustomTabBar({super.key, required this.controller});
+  const CustomTabBar({
+    super.key,
+    required this.controller,
+    required this.labels,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,11 +28,7 @@ class CustomTabBar extends StatelessWidget {
       indicatorSize: TabBarIndicatorSize.tab,
       dividerHeight: 0,
       overlayColor: WidgetStateProperty.all(Colors.transparent),
-      tabs: const [
-        Tab(height: 38, text: '대기중'),
-        Tab(height: 38, text: '반려'),
-        Tab(height: 38, text: '처리완료'),
-      ],
+      tabs: [for (final label in labels) Tab(height: 38, text: label)],
     );
   }
 }
