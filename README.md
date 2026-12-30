@@ -111,39 +111,16 @@ lib/
 └── main.dart
 ```
 
-### 인증 처리
+## 개발 문서
 
-액세스 토큰이 만료되면 [`AuthInterceptor`](lib/core/network/auth_interceptor.dart)가 리프레시 토큰으로 갱신한 뒤 요청을 보냅니다. 서버가 401 또는 403을 응답하면 토큰을 갱신해 한 번만 재시도합니다.
+개발 규칙과 테스트 방법은 [docs/](docs/README.md)에 정리되어 있습니다.
 
-## 테스트
-
-### 단위 및 위젯 테스트
-
-```bash
-flutter test
-```
-
-### E2E 테스트
-
-[Maestro](https://docs.maestro.dev)를 설치하고, 에뮬레이터나 시뮬레이터에 앱을 설치한 상태에서 실행합니다.
-
-```bash
-ADMIN_EMAIL=<아이디> ADMIN_PASSWORD=<비밀번호> ./.maestro/run.sh [android|ios|all]
-```
-
-- `ADMIN_EMAIL`에는 `@dsm.hs.kr` 앞부분만 입력합니다.
-- 기기를 지정하려면 `ANDROID_DEVICE` 또는 `IOS_DEVICE` 환경 변수를 사용합니다.
-- 결과는 `.maestro/reports/`에 저장됩니다.
-
-## 커밋 컨벤션
-
-`타입 : 내용` 형식으로 작성합니다. 예: `feat : 학년 필터 추가`
-
-| 타입 | 설명 |
+| 문서 | 내용 |
 |:---|:---|
-| `feat` | 기능 추가 |
-| `fix` | 버그 수정 |
-| `refactor` | 동작 변화 없는 코드 개선 |
-| `style` | 코드 포맷 및 스타일 정리 |
-| `test` | 테스트 추가 및 수정 |
-| `chore` | 설정, 버전 등 기타 작업 |
+| [구조와 개발 순서](docs/architecture.md) | 새 기능을 만드는 순서, 알려진 함정 |
+| [API 연동](docs/api.md) | Api와 Repository 작성, 에러 변환, 인증 처리 |
+| [상태 관리](docs/state-management.md) | Provider 종류 선택, Notifier 작성 |
+| [라우팅](docs/routing.md) | 경로 등록, 화면 이동, 인자 전달 |
+| [UI](docs/ui.md) | 공통 위젯, 색상과 글자, 로딩과 에러 처리 |
+| [테스트](docs/testing.md) | 필수 테스트, 가짜 Api, Maestro, 마치기 전 확인 |
+| [커밋 컨벤션](docs/commit.md) | 커밋 메시지 형식과 타입 |
