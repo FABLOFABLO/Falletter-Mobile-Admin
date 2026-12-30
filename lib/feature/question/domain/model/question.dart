@@ -25,6 +25,9 @@ class Question {
   /// 화면 표시용 "학번 이름"
   final String author;
   final String content;
+
+  /// 질문과 함께 제안한 이모지 (선택)
+  final String? emoji;
   final String? rejectReason;
   final DateTime createdAt;
 
@@ -34,23 +37,30 @@ class Question {
     required this.author,
     required this.content,
     required this.createdAt,
+    this.emoji,
     this.rejectReason,
   });
 
   factory Question.fromJson(Map<String, dynamic> json) => Question(
     id: (json['id'] as num).toInt(),
     status: QuestionStatus.fromApi(json['status'] as String?),
-    author: '${json['schoolNumber'] ?? ''} ${json['name'] ?? ''}'.trim(),
-    content: (json['content'] ?? '') as String,
+    author: '${json['writerSchoolNumber'] ?? ''} ${json['writerName'] ?? ''}'
+        .trim(),
+    content: json['question'] as String,
+    emoji: json['emoji'] as String?,
     rejectReason: json['rejectReason'] as String?,
     createdAt: DateTime.parse(json['createdAt'] as String),
   );
+
+  /// 화면 표시용 "이모지 질문"
+  String get displayText => '${emoji ?? ''} $content'.trim();
 
   Question copyWith({QuestionStatus? status, String? rejectReason}) => Question(
     id: id,
     status: status ?? this.status,
     author: author,
     content: content,
+    emoji: emoji,
     createdAt: createdAt,
     rejectReason: rejectReason ?? this.rejectReason,
   );

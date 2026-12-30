@@ -1,3 +1,4 @@
+import 'package:falletter_mobile_admin/core/error/app_error_type.dart';
 import 'package:falletter_mobile_admin/core/error/app_exception.dart';
 import 'package:falletter_mobile_admin/feature/question/domain/model/question.dart';
 import 'package:falletter_mobile_admin/feature/question/presentation/provider/question_provider.dart';
@@ -28,6 +29,18 @@ void main() {
     expect(question.content, '첫 번째 질문');
     expect(question.status, QuestionStatus.pending);
     expect(await fetch(QuestionStatus.approved), isEmpty);
+  });
+
+  test('이모지가 있으면 질문 앞에 붙여 표시한다', () async {
+    api.questions.single['emoji'] = '✈️';
+
+    final question = (await fetch(QuestionStatus.pending)).single;
+
+    expect(question.displayText, '✈️ 첫 번째 질문');
+    expect(
+      question.copyWith(status: QuestionStatus.approved).displayText,
+      '✈️ 첫 번째 질문',
+    );
   });
 
   test('승인하면 상태가 바뀌고 목록을 다시 불러온다', () async {
@@ -65,5 +78,24 @@ void main() {
       throwsA(isA<AppException>()),
     );
     expect(container.read(provider).status, QuestionStatus.pending);
+  });
+
+  test('이미 처리된 질문이면 목록을 다시 불러온다', () async {
+    final question = (await fetch(QuestionStatus.pending)).single;
+    final provider = questionDetailProvider(question);
+    container.listen(provider, (_, __) {});
+    container.listen(questionListProvider(QuestionStatus.pending), (_, __) {});
+    api
+      ..fails = true
+      ..failure = AppErrorType.conflict
+      ..questions.single['status'] = 'APPROVED';
+
+    await expectLater(
+      container.read(provider.notifier).approve(),
+      throwsA(isA<AppException>()),
+    );
+    api.fails = false;
+
+    expect(await fetch(QuestionStatus.pending), isEmpty);
   });
 }

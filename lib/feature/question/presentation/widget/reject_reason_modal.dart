@@ -3,6 +3,7 @@ import 'package:falletter_mobile_admin/core/components/text_form_field/text_form
 import 'package:falletter_mobile_admin/core/constants/color.dart';
 import 'package:falletter_mobile_admin/core/constants/textstyle.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// 반려 사유를 입력받는다. 취소하면 null을 반환한다.
 Future<String?> showRejectReasonModal(BuildContext context) {
@@ -20,6 +21,9 @@ class RejectReasonModal extends StatefulWidget {
 }
 
 class _RejectReasonModalState extends State<RejectReasonModal> {
+  /// 서버가 받는 최대 길이
+  static const _maxLength = 255;
+
   final _controller = TextEditingController();
 
   @override
@@ -69,6 +73,9 @@ class _RejectReasonModalState extends State<RejectReasonModal> {
                   controller: _controller,
                   minLines: 9,
                   maxLines: 9,
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(_maxLength),
+                  ],
                   style: inputStyle,
                   decoration: InputDecoration(
                     hintText: '반려 사유를 작성해주세요',

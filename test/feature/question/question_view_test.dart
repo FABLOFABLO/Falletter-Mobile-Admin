@@ -105,6 +105,19 @@ void main() {
     expect(find.text('적절하지 않은 질문'), findsOneWidget);
   });
 
+  testWidgets('반려 사유는 255자까지만 입력된다', (tester) async {
+    await openQuestions(tester, FakeQuestionApi());
+    await tester.tap(find.text('첫 번째 질문'));
+    await tester.pumpAndSettle();
+    await tester.tap(button('반려'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), '가' * 300);
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.controller!.text, hasLength(255));
+  });
+
   testWidgets('반려를 취소하면 대기중으로 남는다', (tester) async {
     await openQuestions(tester, FakeQuestionApi());
     await tester.tap(find.text('첫 번째 질문'));

@@ -49,4 +49,13 @@ class ApiEndpoints {
 
   static String reportStatus(String reportId) =>
       "/admin/report/$reportId/status";
+
+  /// Question
+  static const questionSuggestion = "/admin/question/suggestion";
+
+  static String questionSuggestionApprove(String suggestionId) =>
+      "/admin/question/suggestion/$suggestionId/approve";
+
+  static String questionSuggestionReject(String suggestionId) =>
+      "/admin/question/suggestion/$suggestionId/reject";
 }

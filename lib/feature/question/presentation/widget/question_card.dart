@@ -51,7 +51,7 @@ class QuestionCard extends StatelessWidget {
               ],
             ),
             Text(
-              question.content,
+              question.displayText,
               style: _contentStyle,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,

@@ -1,9 +1,14 @@
+import 'package:falletter_mobile_admin/core/error/app_error_type.dart';
+import 'package:falletter_mobile_admin/core/error/app_exception.dart';
+import 'package:falletter_mobile_admin/core/network/dio.dart';
 import 'package:falletter_mobile_admin/core/network/question_api.dart';
 import 'package:falletter_mobile_admin/feature/question/data/repository/question_repository.dart';
 import 'package:falletter_mobile_admin/feature/question/domain/model/question.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-final questionApiProvider = Provider<QuestionApi>((ref) => QuestionApi());
+final questionApiProvider = Provider<QuestionApi>((ref) {
+  return QuestionApi(ref.watch(dioClientProvider).dio);
+});
 
 final questionRepositoryProvider = Provider<QuestionRepository>((ref) {
   return QuestionRepository(api: ref.watch(questionApiProvider));
@@ -53,6 +58,12 @@ class QuestionDetailNotifier
       await request(ref.read(questionRepositoryProvider));
       ref.invalidate(questionListProvider);
       state = apply(state);
+    } on AppException catch (e) {
+      // 다른 관리자가 먼저 처리했거나 삭제된 제안이면 목록이 오래된 것이다.
+      if (e.type == AppErrorType.conflict || e.type == AppErrorType.notFound) {
+        ref.invalidate(questionListProvider);
+      }
+      rethrow;
     } finally {
       _isUpdating = false;
       link.close();

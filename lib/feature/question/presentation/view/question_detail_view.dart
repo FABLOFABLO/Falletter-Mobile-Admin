@@ -58,7 +58,7 @@ class QuestionDetailView extends ConsumerWidget {
                     ),
                     ReportSection(
                       label: '제안 질문',
-                      child: QuestionTextBox(text: question.content),
+                      child: QuestionTextBox(text: question.displayText),
                     ),
                     if (question.status == QuestionStatus.rejected &&
                         rejectReason != null)
