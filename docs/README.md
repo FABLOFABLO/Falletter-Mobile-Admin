@@ -10,4 +10,5 @@ Falletter Mobile Admin을 개발할 때 따르는 규칙이다. 소개와 설치
 | [라우팅](routing.md) | 경로 등록, 화면 이동, 인자 전달 |
 | [UI](ui.md) | 공통 위젯, 색상과 글자, 로딩과 에러 처리 |
 | [테스트](testing.md) | 필수 테스트, 가짜 Api, Maestro, 마치기 전 확인 |
+| [배포](deploy.md) | 스토어 배포와 패치 절차, 롤백 |
 | [커밋 컨벤션](commit.md) | 커밋 메시지 형식과 타입 |

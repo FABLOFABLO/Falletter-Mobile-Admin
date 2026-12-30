@@ -48,7 +48,7 @@ DSM 학생을 위한 익명 소통 서비스 **Falletter**의 관리자 앱입�
 
 ### 요구 사항
 
-- Dart SDK 3.9.2 이상 3.x 버전이 포함된 Flutter
+- Flutter 3.50.4 (`shorebird.yaml`에 고정된 버전)
 - Android Studio 또는 Xcode (iOS 15.0 이상)
 
 ### 설치 및 실행
@@ -75,11 +75,13 @@ DSM 학생을 위한 익명 소통 서비스 **Falletter**의 관리자 앱입�
    flutter run
    ```
 
-### 빌드
+### 배포
+
+[Shorebird](https://docs.shorebird.dev)로 배포합니다. 스토어에 올릴 파일은 `flutter build` 대신 아래 명령으로 만듭니다. 자세한 절차는 [배포 문서](docs/deploy.md)를 참고하세요.
 
 ```bash
-flutter build appbundle   # Android
-flutter build ipa         # iOS
+shorebird release android   # Android
+shorebird release ios       # iOS
 ```
 
 ## 프로젝트 구조
@@ -123,4 +125,5 @@ lib/
 | [라우팅](docs/routing.md) | 경로 등록, 화면 이동, 인자 전달 |
 | [UI](docs/ui.md) | 공통 위젯, 색상과 글자, 로딩과 에러 처리 |
 | [테스트](docs/testing.md) | 필수 테스트, 가짜 Api, Maestro, 마치기 전 확인 |
+| [배포](docs/deploy.md) | 스토어 배포와 패치 절차, 롤백 |
 | [커밋 컨벤션](docs/commit.md) | 커밋 메시지 형식과 타입 |
