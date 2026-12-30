@@ -31,12 +31,13 @@ class CommentItem extends StatelessWidget {
     final menuStyle = FalletterTextStyle.body3;
 
     return BaseCardList(
-      title: Row(
+      title: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(author, style: metaStyle),
-          const SizedBox(width: 8),
           Text(timeText, style: metaStyle),
-          const SizedBox(width: 8),
           if (badge)
             const BadgeChip(
               text: '관리자에 의해 삭제되었습니다',
