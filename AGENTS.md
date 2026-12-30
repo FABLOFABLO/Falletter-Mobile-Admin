@@ -31,6 +31,7 @@ flutter test         # 단위 및 위젯 테스트
 - 새 위젯을 만들기 전에 `lib/core/components/`에 쓸 수 있는 것이 있는지 확인
 - 색상과 텍스트 스타일은 `lib/core/constants/`에 정의된 값 사용
 - API 경로는 `lib/core/network/api_endpoints.dart`에서 관리
+- 상수(`const`, `static final`) 등으로 메모리를 아낄 수 있으면 그 방법을 사용 ([상세 규칙](docs/architecture.md#메모리-절약))
 - <!-- TODO: 네이밍, Provider 작성 방식 등 팀 규칙 추가 -->
 
 ## 테스트

@@ -9,7 +9,7 @@ description: Falletter 관리자 앱의 Flutter 기술 스택(Riverpod, Dio, go_
 
 | 문서 | 내용 |
 |:---|:---|
-| [구조와 개발 순서](../../../docs/architecture.md) | 새 기능을 만드는 순서, 알려진 함정 |
+| [구조와 개발 순서](../../../docs/architecture.md) | 새 기능을 만드는 순서, 메모리 절약, 알려진 함정 |
 | [API 연동](../../../docs/api.md) | Api와 Repository 작성, 에러 변환, 인증 처리 |
 | [상태 관리](../../../docs/state-management.md) | Provider 종류 선택, Notifier 작성 |
 | [라우팅](../../../docs/routing.md) | 경로 등록, 화면 이동, 인자 전달 |
@@ -23,6 +23,7 @@ description: Falletter 관리자 앱의 Flutter 기술 스택(Riverpod, Dio, go_
 - API는 `Api → Repository → Provider → View` 순서로 만들고, 요청은 `guardApi` / `guardListApi`로 감싼다.
 - 상태는 `Notifier` / `AsyncNotifier`로 관리한다. 새 코드에 `StateNotifier`를 쓰지 않는다. Riverpod은 2.x이다.
 - 색상은 `FalletterColor`, 글자는 `FalletterTextStyle`, 위젯은 `core/components/`를 먼저 쓴다.
+- `const`, 상수 재사용, `ListView.builder`, `dispose`, `autoDispose`로 메모리를 아낀다.
 - 새 기능에는 단위, 위젯, 기능, Maestro 테스트를 모두 작성한다.
 - Maestro는 실제 서버에 연결되므로 데이터를 바꾸는 버튼을 누르지 않는다.
 - 마치기 전에 `flutter analyze`와 `flutter test`를 실행한다.
