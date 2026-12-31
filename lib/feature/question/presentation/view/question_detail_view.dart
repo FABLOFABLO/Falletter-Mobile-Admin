@@ -5,7 +5,6 @@ import 'package:falletter_mobile_admin/feature/question/domain/model/question.da
 import 'package:falletter_mobile_admin/feature/question/presentation/provider/question_provider.dart';
 import 'package:falletter_mobile_admin/feature/question/presentation/widget/question_decision_button.dart';
 import 'package:falletter_mobile_admin/feature/question/presentation/widget/question_text_box.dart';
-import 'package:falletter_mobile_admin/feature/question/presentation/widget/reject_reason_modal.dart';
 import 'package:falletter_mobile_admin/feature/report/presentation/widget/report_card.dart';
 import 'package:falletter_mobile_admin/feature/report/presentation/widget/report_detail_section.dart';
 import 'package:flutter/material.dart';
@@ -20,7 +19,6 @@ class QuestionDetailView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final provider = questionDetailProvider(this.question);
     final question = ref.watch(provider);
-    final rejectReason = question.rejectReason;
 
     Future<void> run(Future<void> Function() action) async {
       try {
@@ -28,12 +26,6 @@ class QuestionDetailView extends ConsumerWidget {
       } catch (e) {
         if (context.mounted) showErrorSnackBar(context, e);
       }
-    }
-
-    Future<void> onReject() async {
-      final reason = await showRejectReasonModal(context);
-      if (reason == null || !context.mounted) return;
-      await run(() => ref.read(provider.notifier).reject(reason));
     }
 
     return Scaffold(
@@ -60,12 +52,6 @@ class QuestionDetailView extends ConsumerWidget {
                       label: '제안 질문',
                       child: QuestionTextBox(text: question.displayText),
                     ),
-                    if (question.status == QuestionStatus.rejected &&
-                        rejectReason != null)
-                      ReportSection(
-                        label: '반려 사유',
-                        child: QuestionTextBox(text: rejectReason),
-                      ),
                   ],
                 ),
               ),
@@ -74,7 +60,7 @@ class QuestionDetailView extends ConsumerWidget {
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
               child: QuestionDecisionButton(
                 status: question.status,
-                onReject: onReject,
+                onReject: () => run(ref.read(provider.notifier).reject),
                 onApprove: () => run(ref.read(provider.notifier).approve),
               ),
             ),

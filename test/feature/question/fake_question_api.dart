@@ -18,7 +18,6 @@ class FakeQuestionApi extends QuestionApi {
       'writerName': '학생1',
       'question': '첫 번째 질문',
       'emoji': null,
-      'rejectReason': null,
       'createdAt': '2026-01-01T09:00:00',
     },
   ];
@@ -42,10 +41,8 @@ class FakeQuestionApi extends QuestionApi {
   }
 
   @override
-  Future<void> rejectQuestion({required int id, required String reason}) async {
+  Future<void> rejectQuestion(int id) async {
     _failIfNeeded();
-    questions.firstWhere((q) => q['id'] == id)
-      ..['status'] = 'REJECTED'
-      ..['rejectReason'] = reason;
+    questions.firstWhere((q) => q['id'] == id)['status'] = 'REJECTED';
   }
 }

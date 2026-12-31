@@ -24,12 +24,8 @@ class QuestionApi {
     await _dio.patch(ApiEndpoints.questionSuggestionApprove(id.toString()));
   });
 
-  /// 반려. [reason]은 255자까지
-  Future<void> rejectQuestion({required int id, required String reason}) =>
-      guardApi(() async {
-        await _dio.patch(
-          ApiEndpoints.questionSuggestionReject(id.toString()),
-          data: {'reason': reason},
-        );
-      });
+  /// 거절
+  Future<void> rejectQuestion(int id) => guardApi(() async {
+    await _dio.patch(ApiEndpoints.questionSuggestionReject(id.toString()));
+  });
 }

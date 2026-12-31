@@ -38,12 +38,9 @@ class QuestionDetailNotifier
     (question) => question.copyWith(status: QuestionStatus.approved),
   );
 
-  Future<void> reject(String reason) => _update(
-    (repo) => repo.reject(state.id, reason),
-    (question) => question.copyWith(
-      status: QuestionStatus.rejected,
-      rejectReason: reason,
-    ),
+  Future<void> reject() => _update(
+    (repo) => repo.reject(state.id),
+    (question) => question.copyWith(status: QuestionStatus.rejected),
   );
 
   Future<void> _update(

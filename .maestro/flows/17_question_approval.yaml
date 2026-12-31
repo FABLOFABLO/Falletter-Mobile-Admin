@@ -9,7 +9,7 @@ tags: [question, logged-in]
 - assertVisible: "대기중"
 - assertNotVisible: "불러오지 못했습니다. 다시 시도"
 
-# 질문이 있으면 상세와 반려 모달 확인 (읽기 전용 정책상 승인/확인은 누르지 않음)
+# 질문이 있으면 상세 확인 (거절/승인은 실제 처리가 일어나므로 누르지 않음)
 - runFlow:
     when:
       visible: ".*(분|시간|일|달|년) 전.*"
@@ -19,13 +19,6 @@ tags: [question, logged-in]
           index: 0
       - assertVisible: "질문 승인 상세"
       - assertVisible: "제안 질문"
-      - tapOn: "반려"
-      - assertVisible: "반려 사유"
-      - assertVisible:
-          text: "확인"
-          enabled: false
-      - takeScreenshot: 17_question_reject_modal
-      - tapOn: "취소"
-      - assertVisible: "질문 승인 상세"
+      - takeScreenshot: 17_question_detail
       - tapOn: "뒤로가기"
 - assertVisible: "질문 승인"

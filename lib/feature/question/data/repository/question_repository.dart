@@ -13,6 +13,5 @@ class QuestionRepository {
 
   Future<void> approve(int id) => api.approveQuestion(id);
 
-  Future<void> reject(int id, String reason) =>
-      api.rejectQuestion(id: id, reason: reason);
+  Future<void> reject(int id) => api.rejectQuestion(id);
 }

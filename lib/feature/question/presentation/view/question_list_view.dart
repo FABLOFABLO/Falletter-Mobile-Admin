@@ -93,7 +93,7 @@ class _QuestionListViewState extends ConsumerState<QuestionListView>
                 const SizedBox(height: 200),
                 Center(
                   child: Text(
-                    '${status.label} 질문이 없어요.',
+                    status.emptyMessage,
                     style: FalletterTextStyle.body2,
                   ),
                 ),

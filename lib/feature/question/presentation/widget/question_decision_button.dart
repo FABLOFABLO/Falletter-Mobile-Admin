@@ -4,7 +4,7 @@ import 'package:falletter_mobile_admin/core/constants/textstyle.dart';
 import 'package:falletter_mobile_admin/feature/question/domain/model/question.dart';
 import 'package:flutter/material.dart';
 
-/// 대기중이면 반려/승인 버튼을, 이미 처리됐으면 결과 문구를 보여준다.
+/// 대기중이면 거절/승인 버튼을, 이미 처리됐으면 결과 문구를 보여준다.
 class QuestionDecisionButton extends StatelessWidget {
   final QuestionStatus status;
   final VoidCallback onReject;
@@ -45,7 +45,7 @@ class QuestionDecisionButton extends StatelessWidget {
             backgroundColor: FalletterColor.background,
             border: const BorderSide(color: FalletterColor.red),
             onPressed: onReject,
-            child: const Text('반려'),
+            child: const Text('거절'),
           ),
         ),
         Expanded(

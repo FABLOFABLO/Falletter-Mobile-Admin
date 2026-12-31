@@ -56,15 +56,15 @@ void main() {
     expect(await fetch(QuestionStatus.approved), hasLength(1));
   });
 
-  test('반려하면 사유를 함께 저장한다', () async {
+  test('거절하면 상태가 바뀌고 거절 목록으로 옮긴다', () async {
     final question = (await fetch(QuestionStatus.pending)).single;
     final provider = questionDetailProvider(question);
     container.listen(provider, (_, __) {});
 
-    await container.read(provider.notifier).reject('부적절함');
+    await container.read(provider.notifier).reject();
 
-    expect(container.read(provider).rejectReason, '부적절함');
-    expect((await fetch(QuestionStatus.rejected)).single.rejectReason, '부적절함');
+    expect(container.read(provider).status, QuestionStatus.rejected);
+    expect(await fetch(QuestionStatus.rejected), hasLength(1));
   });
 
   test('요청이 실패하면 대기중 상태를 유지하고 에러를 전달한다', () async {

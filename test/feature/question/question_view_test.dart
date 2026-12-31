@@ -48,12 +48,18 @@ void main() {
   });
 
   testWidgets('질문이 없으면 안내 문구를 표시한다', (tester) async {
-    await openQuestions(tester, FakeQuestionApi());
+    await openQuestions(tester, FakeQuestionApi()..questions.clear());
 
-    await tester.tap(tab('반려'));
+    expect(find.text('아직 들어온 질문이 없어요.'), findsOneWidget);
+    expect(find.text('불러오지 못했습니다. 다시 시도'), findsNothing);
+
+    await tester.tap(tab('거절'));
     await tester.pumpAndSettle();
+    expect(find.text('아직 거절한 질문이 없어요.'), findsOneWidget);
 
-    expect(find.text('반려 질문이 없어요.'), findsOneWidget);
+    await tester.tap(tab('승인'));
+    await tester.pumpAndSettle();
+    expect(find.text('아직 승인한 질문이 없어요.'), findsOneWidget);
   });
 
   testWidgets('목록을 불러오지 못하면 다시 시도할 수 있다', (tester) async {
@@ -87,49 +93,17 @@ void main() {
     expect(find.text('첫 번째 질문'), findsOneWidget);
   });
 
-  testWidgets('사유를 입력해야 반려할 수 있다', (tester) async {
+  testWidgets('거절하면 사유 입력 없이 바로 결과를 보여준다', (tester) async {
     await openQuestions(tester, FakeQuestionApi());
     await tester.tap(find.text('첫 번째 질문'));
     await tester.pumpAndSettle();
 
-    await tester.tap(button('반려'));
-    await tester.pumpAndSettle();
-    expect(tester.widget<CustomElevatedButton>(button('확인')).onPressed, isNull);
-
-    await tester.enterText(find.byType(TextField), '적절하지 않은 질문');
-    await tester.pump();
-    await tester.tap(button('확인'));
+    await tester.tap(button('거절'));
     await tester.pumpAndSettle();
 
-    expect(find.text('반려된 질문입니다'), findsOneWidget);
-    expect(find.text('적절하지 않은 질문'), findsOneWidget);
-  });
-
-  testWidgets('반려 사유는 255자까지만 입력된다', (tester) async {
-    await openQuestions(tester, FakeQuestionApi());
-    await tester.tap(find.text('첫 번째 질문'));
-    await tester.pumpAndSettle();
-    await tester.tap(button('반려'));
-    await tester.pumpAndSettle();
-
-    await tester.enterText(find.byType(TextField), '가' * 300);
-
-    final field = tester.widget<TextField>(find.byType(TextField));
-    expect(field.controller!.text, hasLength(255));
-  });
-
-  testWidgets('반려를 취소하면 대기중으로 남는다', (tester) async {
-    await openQuestions(tester, FakeQuestionApi());
-    await tester.tap(find.text('첫 번째 질문'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(button('반려'));
-    await tester.pumpAndSettle();
-    await tester.tap(button('취소'));
-    await tester.pumpAndSettle();
-
-    expect(button('반려'), findsOneWidget);
-    expect(button('승인'), findsOneWidget);
+    expect(find.byType(Dialog), findsNothing);
+    expect(find.text('거절된 질문입니다'), findsOneWidget);
+    expect(button('거절'), findsNothing);
   });
 
   testWidgets('승인에 실패하면 에러를 알리고 버튼을 유지한다', (tester) async {
